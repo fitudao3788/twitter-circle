@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+}
+
+.bg-rotate {
+  animation: pastel-rotate 20s ease-in-out infinite;
+  -webkit-animation: pastel-rotate 20s ease-in-out infinite;
+  transition: background-color 1s linear;
+}
+
+@keyframes pastel-rotate {
+  0%   { background-color: #ffd6e0; }
+  20%  { background-color: #fff2cc; }
+  40%  { background-color: #d6f5d6; }
+  60%  { background-color: #d6eaff; }
+  80%  { background-color: #f0d6ff; }
+  100% { background-color: #ffd6e0; }
+}
