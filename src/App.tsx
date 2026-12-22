@@ -204,9 +204,9 @@ function App() {
                 <section className="mt-6">
                   <li><a className="text-blue-700 font-bold" href="https://x.com/i/grok" target="_blank">Grok</a>を開きます</li>
                 </section>
-                <section className="mt-6">
+                {/* <section className="mt-6">
                   <li>画面上部中央が「高速」と表示されていない場合<br />&emsp;該当設定を「高速」に変更します</li>
-                </section>
+                </section> */}
                 <section className="mt-6">
                   <li>「どんなことでもお尋ねください」という部分に<br />&emsp;下記のプロンプトを貼り付けて↑ボタンを押します</li>
                   <img className="w-full border border-gray-400 mt-1" src={Step1_1} alt="Step1" />
