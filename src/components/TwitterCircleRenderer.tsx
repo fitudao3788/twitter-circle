@@ -1,6 +1,20 @@
 import {type Ref, useEffect, useImperativeHandle, useRef, useState} from "react";
 import type {TwitterCircleRendererHandle, TwitterUsers} from "../types.ts";
 
+// 呼び出し側で円形にクリップされている前提の人型アイコン
+function drawFallbackIcon(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  ctx.fillStyle = '#cfd9de';
+  ctx.fillRect(x - size / 2, y - size / 2, size, size);
+
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(x, y - size * 0.12, size * 0.18, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y + size * 0.5, size * 0.34, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 function TwitterCircleRenderer({ data, ref }: {
   data: TwitterUsers;
   ref?: Ref<TwitterCircleRendererHandle>
@@ -90,15 +104,25 @@ function TwitterCircleRenderer({ data, ref }: {
 
       const twitterUserIcon = new Image();
       const iconPromise = new Promise<void>(resolve => {
-        twitterUserIcon.addEventListener('load', () => {
+        const drawInCircle = (draw: () => void) => {
           ctx.save();
           ctx.beginPath();
           ctx.arc(iconX, iconY, iconSize / 2, 0, Math.PI * 2, true);
           ctx.closePath();
           ctx.clip();
-          ctx.drawImage(twitterUserIcon, iconX - iconSize / 2, iconY - iconSize / 2, iconSize, iconSize);
+          draw();
           ctx.restore();
           resolve();
+        };
+
+        twitterUserIcon.addEventListener('load', () => {
+          drawInCircle(() => {
+            ctx.drawImage(twitterUserIcon, iconX - iconSize / 2, iconY - iconSize / 2, iconSize, iconSize);
+          });
+        });
+        // 404などで読み込めない場合は代替アイコンを描画する
+        twitterUserIcon.addEventListener('error', () => {
+          drawInCircle(() => drawFallbackIcon(ctx, iconX, iconY, iconSize));
         });
       });
       twitterUserIcon.crossOrigin = 'anonymous';
