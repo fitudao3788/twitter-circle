@@ -193,7 +193,7 @@ function App() {
                   {/* @ts-expect-error invalid reference */}
                   <div className="w-full border border-gray-400 mt-1 p-2" contentEditable="plaintext-only" onInput={e => setUsername(e.target.textContent)}></div>
                 </section>
-                <section className="mt-5">
+                <section className="mt-6">
                   <li>下記のドロップダウンで<br />&emsp;何周のCircleにするかを選択します</li>
                   <select className="w-full border border-gray-400 mt-1 p-2" value={userNum.toString()} onChange={e => setUserNum(parseInt(e.target.value))}>
                     <option value="50">3周</option>
@@ -201,19 +201,19 @@ function App() {
                     <option value="9">1周</option>
                   </select>
                 </section>
-                <section className="mt-5">
+                <section className="mt-6">
                   <li><a className="text-blue-700 font-bold" href="https://x.com/i/grok" target="_blank">Grok</a>を開きます</li>
                 </section>
-                <section className="mt-5">
+                <section className="mt-6">
                   <li>画面上部中央が「高速」と表示されていない場合<br />&emsp;該当設定を「高速」に変更します</li>
                 </section>
-                <section className="mt-5">
+                <section className="mt-6">
                   <li>「どんなことでもお尋ねください」という部分に<br />&emsp;下記のプロンプトを貼り付けて↑ボタンを押します</li>
                   <img className="w-full border border-gray-400 mt-1" src={Step1_1} alt="Step1" />
                   <div className="border border-gray-400 overflow-y-scroll wrap-break-word w-full h-36 mt-1 p-2" contentEditable="plaintext-only">{prompt}</div>
                   <button className="cursor-pointer border w-full mt-1 py-1" onClick={handleCopyPrompt}>プロンプトをコピー</button>
                 </section>
-                <section className="mt-5">
+                <section className="mt-6">
                   <li>jsonと書かれた部分の右にあるコピーボタンを押し<br />&emsp;下のテキストボックスにペーストします</li>
                   <p className="text-xs text-red-600 mt-1">※「データの解析に失敗しました」と表示される場合<br />Grokのデータがおかしい可能性があるので再度手順3から実行してください</p>
                   <img className="w-full border border-gray-400 mt-1" src={Step2_1} alt="Step2" />
@@ -221,7 +221,7 @@ function App() {
                   <div className="border border-gray-400 overflow-y-scroll wrap-break-word w-full h-36 mt-1 p-2" contentEditable="plaintext-only" onInput={e => setTwitterCircleRawData(e.target.innerText)}></div>
                   <button className="cursor-pointer border w-full mt-1 py-1" onClick={handleGenerateTwitterCircle}>TwitterCircleを生成</button>
                 </section>
-                <section className="mt-5">
+                <section className="mt-6">
                   <li>ページ下部に生成結果が表示されます</li>
                   <p className="text-xs text-red-600 mt-1">※Grokのデータ量によっては綺麗な円にならない場合があります</p>
                 </section>
